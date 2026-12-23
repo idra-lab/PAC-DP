@@ -1,6 +1,6 @@
 # PAC-DP: PAC-Bayesian Diffusion Policy Learning
 
-[Paper](https://ieeexplore.ieee.org/abstract/document/11839626) · [Project page](https://mohammadyg.github.io/PAC-DP) · [Video](https://youtu.be/0DElB7hlshk)
+[Paper](https://ieeexplore.ieee.org/abstract/document/11839626) · [Project page](https://idra.unitn.it/PAC-DP/) · [Video](https://youtu.be/0DElB7hlshk)
 
 Mohammad Hasan Yeganegi, Dian Yu, Andrea Del Prete, Majid Khadiv, Matteo Saveriano.
 IEEE Robotics and Automation Letters (RA-L), 2026.
