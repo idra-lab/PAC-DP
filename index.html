@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAC-DP: PAC-Bayesian Diffusion Policy Learning</title>
+  <meta name="description" content="How can a robot generalize from a small set of demonstrations? Explore PAC-DP, its six simulation benchmarks and four real-robot tasks. IEEE RA-L 2026.">
+  <meta property="og:title" content="PAC-DP: PAC-Bayesian Diffusion Policy Learning">
+  <meta property="og:description" content="Learning robot manipulation from limited demonstrations. IEEE Robotics and Automation Letters, 2026.">
+  <meta property="og:image" content="https://mohammadyg.github.io/PAC-DP/static/img/video_poster.jpg">
+  <meta name="citation_title" content="PAC-DP: PAC-Bayesian Diffusion Policy Learning">
+  <meta name="citation_author" content="Mohammad Hasan Yeganegi">
+  <meta name="citation_author" content="Dian Yu">
+  <meta name="citation_author" content="Andrea Del Prete">
+  <meta name="citation_author" content="Majid Khadiv">
+  <meta name="citation_author" content="Matteo Saveriano">
+  <meta name="citation_journal_title" content="IEEE Robotics and Automation Letters">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_doi" content="10.1109/LRA.2026.3761597">
+  <link rel="icon" href="static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/style.css">
+  <script defer src="static/page.js"></script>
+</head>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8 20 12 6 20.2Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 12h6m-6 4h6"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M3 6h7v7q0 5-6 6M3 6v7h7M14 6h7v7q0 5-6 6M14 6v7h7"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="static/mark.svg" alt="" width="42" height="30"> PAC-DP</a>
+    <nav aria-label="Sections">
+      <a href="#method">Method</a><a href="#results">Results</a><a href="#robot">Real robot</a><a href="#bibtex">Citation</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <svg class="density" viewBox="0 0 400 320" aria-hidden="true"></svg>
+      <svg class="density right" viewBox="0 0 400 320" aria-hidden="true"></svg>
+      <div class="wrap">
+        <p class="venue">IEEE Robotics and Automation Letters <span>2026</span></p>
+        <h1 id="title"><span>PAC-DP:</span> PAC-Bayesian<br>Diffusion Policy Learning</h1>
+        <p class="authors">
+          <span>Mohammad Hasan Yeganegi<sup>1</sup></span>
+          <span>Dian Yu<sup>2</sup></span>
+          <span>Andrea Del Prete<sup>1</sup></span>
+          <span>Majid Khadiv<sup>2</sup></span>
+          <span>Matteo Saveriano<sup>1</sup></span>
+        </p>
+        <p class="affiliations">
+          <span><sup>1</sup>University of Trento</span>
+          <span><sup>2</sup>Technical University of Munich (MIRMI)</span>
+        </p>
+        <div class="institutions" role="group" aria-label="Universities and research groups">
+          <div>
+            <a href="https://www.unitn.it/en"><img src="static/logos/unitn.png" alt="University of Trento"></a>
+            <a href="https://idra.unitn.it/"><img src="static/logos/idra.png" alt="IDRA – Interdepartmental Robotics Labs"></a>
+          </div>
+          <div>
+            <a href="https://www.tum.de/en/"><img src="static/logos/tum.png" alt="Technical University of Munich"></a>
+            <a href="https://www.ce.cit.tum.de/en/aipd/home/"><img src="static/logos/atari.png" alt="ATARI Lab"></a>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://arxiv.org/abs/2607.24296"><svg><use href="#paper"/></svg>Read on arXiv<svg class="arrow"><use href="#arrow"/></svg></a>
+          <a class="button" href="https://github.com/mohammadYg/PAC-DP"><svg><use href="#code"/></svg>Code</a>
+          <a class="button" href="https://youtu.be/0DElB7hlshk"><svg><use href="#play"/></svg>Watch video <small>3:06</small></a>
+          <a class="button" href="#bibtex"><svg><use href="#quote"/></svg>BibTeX</a>
+        </div>
+      </div>
+    </section>
+    <figure class="wrap" id="video">
+      <div class="reel">
+        <div><video muted playsinline loop preload="none" poster="static/video/lift.jpg" src="static/video/lift.mp4" aria-label="The robot lifts a small block"></video><span>Lift</span></div>
+        <div><video muted playsinline loop preload="none" poster="static/video/can.jpg" src="static/video/can.mp4" aria-label="The robot grasps and moves a can"></video><span>Can</span></div>
+        <div><video muted playsinline loop preload="none" poster="static/video/square.jpg" src="static/video/square.mp4" aria-label="The robot carries a square nut to a peg"></video><span>Square</span></div>
+        <div><video muted playsinline loop preload="none" poster="static/video/toolhang.jpg" src="static/video/toolhang.mp4" aria-label="The robot assembles a stand to hang a tool"></video><span>ToolHang</span></div>
+      </div>
+      <figcaption class="strip"><span>Closed-loop execution on a Franka Emika Panda</span>
+        <button id="motion" hidden><svg><use href="#play"/></svg><span>Play previews</span></button>
+      </figcaption>
+    </figure>
+
+    <section class="wrap section" id="method">
+      <div class="intro">
+        <div><p class="kicker">01 &nbsp; / &nbsp; Method</p><h2>Learning from limited demonstrations</h2></div>
+        <div><p>A robot can reproduce a demonstration yet struggle when an object moves to a new starting position. How can we train a diffusion policy to handle configurations it has never seen?</p>
+        <p>PAC-DP learns a distribution over the weights of the denoising network. Its training objective combines the expected denoising loss with a penalty that limits how far this distribution moves from a fixed prior. The form of the objective comes from a PAC-Bayes generalization bound.</p></div>
+      </div>
+      <figure><a href="static/img/pac_dp_overview.png"><img src="static/img/pac_dp_overview.png" width="1800" height="675" alt="PAC-DP training samples network weights from the posterior and updates its mean and scale. DDIM inference uses the mean or a sampled network." loading="lazy"></a>
+        <figcaption>Figure 1. During training, PAC-DP samples one set of network weights per minibatch. At inference, DDIM uses either the posterior mean or a single weight sample per action chunk.</figcaption>
+      </figure>
+      <details>
+        <summary>Paper abstract</summary>
+        <p>Diffusion Policies (DPs) are able to perform complex manipulation tasks. However, DPs are typically trained by minimizing a denoising objective, which provides limited control over generalization in the finite-data regimes common in robotics. In this letter, we propose <i>PAC-DP</i>, an approach that increases the performance of DPs in robotic manipulation tasks. By modeling the DP as a Bayesian neural network, we derive a training objective that follows the form of a PAC-Bayes generalization bound and augments the standard denoising loss with a Kullback–Leibler divergence regularizer between the posterior and prior parameter distributions. From the theoretical perspective, our approach provides a principled way to regularize the training of DPs without significantly increasing the training time. From the practical point of view, experimental results demonstrate improved denoising performance, lower variational negative log-likelihood, and higher success rates across multiple robotic manipulation benchmarks. Crucially, the largest improvements are observed in low-data training regimes and complex tasks, establishing PAC-DP as a PAC-Bayes-motivated framework for robot policy learning. We also execute PAC-DP in closed loop on a real robot.</p>
+      </details>
+      <details>
+        <summary>Training objective · Eq. (9)</summary>
+        <div class="math">
+          <math display="block" aria-label="PAC-DP loss equals R hat plus the square root of two R hat times K over N, plus two K over N">
+            <msub><mi>ℒ</mi><mtext>PAC-DP</mtext></msub><mo>=</mo><mover><mi>R</mi><mo>^</mo></mover><mo>+</mo>
+            <msqrt><mfrac><mrow><mn>2</mn><mover><mi>R</mi><mo>^</mo></mover><mi>K</mi></mrow><mi>N</mi></mfrac></msqrt>
+            <mo>+</mo><mfrac><mrow><mn>2</mn><mi>K</mi></mrow><mi>N</mi></mfrac>
+          </math>
+          <math display="block" aria-label="K equals lambda times the KL divergence from Q to P plus the natural logarithm of two square root N over delta">
+            <mi>K</mi><mo>=</mo><mi>λ</mi><msub><mi>D</mi><mtext>KL</mtext></msub><mo>(</mo><mi>Q</mi><mo>‖</mo><mi>P</mi><mo>)</mo>
+            <mo>+</mo><mi>ln</mi><mo>(</mo><mfrac><mrow><mn>2</mn><msqrt><mi>N</mi></msqrt></mrow><mi>δ</mi></mfrac><mo>)</mo>
+          </math>
+        </div>
+        <p>R̂ is the average denoising loss under the posterior <i>Q</i>. The KL divergence measures how far <i>Q</i> moves from the prior <i>P</i>. The coefficient λ sets its weight, <i>N</i> counts training samples, and δ sets the confidence parameter.</p>
+      </details>
+    </section>
+
+    <section class="wrap section" id="results">
+      <p class="kicker">02 &nbsp; / &nbsp; Simulation</p>
+      <h2>Training policies with limited demonstrations</h2>
+      <p class="measure">With just 20 demonstrations, PAC-DP reached 90.6% success on Can, compared with 78.1% for Diffusion Policy (DP) and 86.5% for its Bayesian variant trained without the PAC-Bayes penalty (BDP).</p>
+      <figure class="tasks"><img loading="lazy" src="static/img/benchmarks.jpg" width="2180" height="327" alt="Simulated tasks from left to right — Can, Lift, Square, ToolHang, Transport and PushT"></figure>
+      <div class="chartHead">
+        <h3>Success rate</h3>
+        <div class="choices" role="group" aria-label="Number of training demonstrations">
+          <span>Demonstrations</span>
+          <button aria-pressed="false">20</button><button aria-pressed="false">40</button><button aria-pressed="false">80</button><button aria-pressed="true">200</button>
+        </div>
+      </div>
+      <div id="comparison" aria-live="polite">
+        <p>With 200 demonstrations, PAC-DP reached 85.8% success on ToolHang. DP reached 64.3% and BDP reached 72.0%. See Table II in the paper for all tasks.</p>
+      </div>
+      <p class="caption">Table II. Each cell shows the mean success rate and standard deviation across three seeds. Each seed averages the last ten checkpoints with 1,000 rollouts per checkpoint. Transport and ToolHang were evaluated only at 200 demonstrations.</p>
+      <h3 id="toolhang">Long-horizon tasks requiring precision</h3>
+      <p class="measure">The robot must insert a frame into a stand before it can hang the tool. With 200 training demonstrations, PAC-DP reached <strong>85.8%</strong> success, compared with <strong>64.3%</strong> for DP.</p>
+      <figure class="toolhang">
+        <video id="rollouts" muted playsinline controls loop preload="none" width="1952" height="688"
+               src="static/video/toolhang-comparison.mp4" poster="static/video/toolhang-comparison.jpg"
+               aria-label="Five paired ToolHang simulations with DP above and PAC-DP below" aria-describedby="toolhang-caption">
+          <a href="static/img/toolhang.gif">View the ToolHang comparison</a>
+        </video>
+        <figcaption id="toolhang-caption">In each column, DP (top) and PAC-DP (bottom) start from the same configuration. PAC-DP succeeds in all five examples shown, while DP fails in all five. Clips play at 2× speed and freeze on completion.
+          <a href="static/img/toolhang.gif" download>Download GIF</a>
+        </figcaption>
+      </figure>
+      <h3>Generalization</h3>
+      <p class="measure">In a separate experiment with held-out demonstrations, PAC-DP reduced noise-prediction error by 67% relative to DP, from 0.184 to 0.060. Task success rose from 86.1% to 93.7%.</p>
+      <figure><a href="static/img/pushT_generalization_metrics.png"><img loading="lazy" src="static/img/pushT_generalization_metrics.png" width="1576" height="451" alt="PushT learning curves comparing noise prediction error, variational NLL bound and success rate over one million updates"></a>
+        <figcaption>Figure 3. The curves show means and standard deviations across three training seeds. Lower values are better in the first two panels, higher values in the third.</figcaption>
+      </figure>
+      <details>
+        <summary>Does the policy copy training actions?</summary>
+        <p>We compared each predicted action sequence with the two closest training demonstrations. We counted a near-copy when the distance to the closest demonstration was less than one third of the distance to the next closest.</p>
+        <p>On PushT, 3.3% of DP sequences met this criterion, compared with 2.8% for BDP and 0.5% for PAC-DP. Table VI reports the full comparison using posterior-mean inference for both Bayesian policies.</p>
+      </details>
+    </section>
+
+    <section class="wrap section" id="robot">
+      <div class="intro">
+        <div><p class="kicker">03 &nbsp; / &nbsp; Real robot</p><h2>Evaluating PAC-DP on a real robot</h2></div>
+        <div><p>The Franka Emika Panda completed <strong>35 of 40 trials</strong> across four tasks. Each policy learned from 200 simulated demonstrations. For each trial, we changed the initial robot configuration and placed the objects by hand.</p>
+        <p>A Vicon system tracks the objects. The robot predicts its next eight targets while executing the current sequence, keeping its motion continuous.</p>
+        <a class="textLink" data-video="91" href="static/video/pac-dp.mp4#t=91"><svg><use href="#play"/></svg> Watch the real-robot experiments from 1:31</a></div>
+      </div>
+      <dl class="scores">
+        <div><dt>Lift</dt><dd>10/10</dd></div><div><dt>Can</dt><dd>10/10</dd></div>
+        <div><dt>Square</dt><dd>9/10</dd></div><div><dt>ToolHang</dt><dd>6/10</dd></div>
+      </dl>
+      <figure><a href="static/img/real_world_closed_loop.jpg"><img loading="lazy" src="static/img/real_world_closed_loop.jpg" width="1744" height="763" alt="Photographs of the robot performing Lift, Square and ToolHang" ></a>
+        <figcaption>Some initial poses fell outside the range of the demonstrations. Tracking errors and the lack of force feedback also contributed to failures on ToolHang.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section" id="bibtex">
+      <p class="kicker">04 &nbsp; / &nbsp; Citation</p>
+      <div class="chartHead"><h2>BibTeX</h2><button class="button" id="copy" aria-live="polite" hidden>Copy BibTeX</button></div>
+      <pre id="bib" tabindex="0">@article{yeganegi2026pacdp,
+  title   = {{PAC-DP}: {PAC}-{B}ayesian Diffusion Policy Learning},
+  author  = {Yeganegi, Mohammad Hasan and Yu, Dian and Del Prete, Andrea
+             and Khadiv, Majid and Saveriano, Matteo},
+  journal = {IEEE Robotics and Automation Letters},
+  year    = {2026},
+  pages   = {1--8},
+  doi     = {10.1109/LRA.2026.3761597},
+  url     = {https://ieeexplore.ieee.org/abstract/document/11839626}
+}</pre>
+      <a class="textLink" href="https://ieeexplore.ieee.org/abstract/document/11839626">IEEE Xplore <svg class="arrow"><use href="#arrow"/></svg></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Funded by the European Union project INVERSE (grant 101136067). We thank the EuroHPC Joint Undertaking for access to Vega, Karolina and MeluXina, and the authors of <a href="https://github.com/real-stanford/diffusion_policy">Diffusion Policy</a> and <a href="https://github.com/mperezortiz/PBB">PBB</a> for their work.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <dialog aria-label="PAC-DP project video">
+    <form method="dialog"><strong>PAC-DP</strong><button aria-label="Close video" autofocus>Close ×</button></form>
+    <video id="film" controls playsinline preload="none" poster="static/img/video_poster.jpg" src="static/video/pac-dp.mp4">
+      <track kind="captions" label="English" srclang="en" src="static/video/en.vtt">
+    </video>
+  </dialog>
+</body>
+</html>

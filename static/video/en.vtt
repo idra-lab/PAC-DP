@@ -1,0 +1,207 @@
+WEBVTT
+
+00:00:05.080 --> 00:00:07.625
+PAC-DP: PAC-Bayesian diffusion policy
+learning.
+
+00:00:07.753 --> 00:00:12.178
+Collecting robot demonstrations is costly,
+so training data are often limited.
+
+00:00:12.178 --> 00:00:14.453
+However, a useful policy must generalize
+
+00:00:14.453 --> 00:00:17.273
+to task configurations beyond those
+demonstrated.
+
+00:00:17.410 --> 00:00:21.860
+Diffusion policies learn to predict noise
+added to demonstrated actions.
+
+00:00:21.860 --> 00:00:25.172
+With limited data, this training can lead
+to memorization:
+
+00:00:25.172 --> 00:00:29.565
+low training error does not guarantee
+generalization to new configurations.
+
+00:00:29.652 --> 00:00:33.414
+PAC-DP addresses this by regularizing the
+learned policy with a novel training
+
+00:00:33.414 --> 00:00:36.777
+objective motivated by a PAC-Bayesian
+generalization bound.
+
+00:00:36.777 --> 00:00:40.264
+To implement this objective, we make the
+denoising network Bayesian and learn
+
+00:00:40.264 --> 00:00:42.502
+a posterior distribution over its weights.
+
+00:00:42.502 --> 00:00:45.977
+At inference, we either sample weights
+from the learned posterior or use its
+
+00:00:45.977 --> 00:00:48.867
+mean, then iteratively denoise an action
+sequence.
+
+00:00:48.982 --> 00:00:51.707
+The objective balances expected denoising
+risk
+
+00:00:51.707 --> 00:00:54.132
+with a PAC-Bayes complexity penalty.
+
+00:00:54.132 --> 00:00:57.807
+During training, the posterior starts at
+the fixed prior and learns from
+
+00:00:57.807 --> 00:01:01.097
+demonstrations, while the penalty controls
+its deviation.
+
+00:01:01.230 --> 00:01:05.430
+These optimization curves show PAC-DP
+reducing overfitting to the training
+
+00:01:05.430 --> 00:01:07.955
+data, with lower test noise-prediction
+error,
+
+00:01:07.955 --> 00:01:11.915
+better modeling of the action
+distribution, and higher task success.
+
+00:01:12.648 --> 00:01:16.448
+Improved generalization can translate into
+higher task performance,
+
+00:01:16.448 --> 00:01:21.036
+particularly when a task requires a long
+sequence of precise manipulations.
+
+00:01:21.036 --> 00:01:25.548
+Here, DP fails to generate reliable
+actions in all five examples,
+
+00:01:25.548 --> 00:01:29.613
+while PAC-DP completes the task from the
+same initial configurations.
+
+00:01:31.023 --> 00:01:33.973
+We evaluated PAC-DP on a real Franka robot
+
+00:01:33.973 --> 00:01:37.561
+using four tasks that require different
+manipulation skills.
+
+00:01:37.561 --> 00:01:40.573
+These range from lifting an object and
+placing a can,
+
+00:01:40.573 --> 00:01:44.373
+to inserting a square nut and completing a
+long tool-hanging sequence that
+
+00:01:44.373 --> 00:01:46.983
+demands precise alignment and
+coordination.
+
+00:01:47.053 --> 00:01:48.666
+For each task, the policy was trained
+
+00:01:48.666 --> 00:01:51.178
+in simulation using two hundred
+demonstrations.
+
+00:01:51.178 --> 00:01:53.728
+On the physical robot, it receives
+observations built
+
+00:01:53.728 --> 00:01:56.153
+from measured object poses and robot
+joints.
+
+00:01:56.153 --> 00:01:59.303
+A Vicon motion-capture system tracks the
+objects and the robot base,
+
+00:01:59.303 --> 00:02:01.153
+expressing object poses in the same
+
+00:02:01.153 --> 00:02:03.541
+robot-centered coordinates used during
+training.
+
+00:02:03.541 --> 00:02:06.203
+Joint measurements provide the current
+end-effector pose.
+
+00:02:06.288 --> 00:02:08.388
+The policy runs in closed loop.
+
+00:02:08.388 --> 00:02:11.788
+From the latest observations, it generates
+a chunk of eight end-effector
+
+00:02:11.788 --> 00:02:13.663
+targets, which the robot tracks.
+
+00:02:13.663 --> 00:02:15.388
+Before this chunk finishes, the next
+
+00:02:15.388 --> 00:02:17.888
+prediction starts using updated
+measurements.
+
+00:02:17.888 --> 00:02:21.538
+Overlapping actions are discarded, and the
+next chunk continues the motion
+
+00:02:21.538 --> 00:02:23.518
+without waiting for another inference
+step.
+
+00:02:23.638 --> 00:02:27.563
+For each task, we show real executions
+alongside the corresponding
+
+00:02:27.563 --> 00:02:31.676
+visualizations of the robot, objects, and
+generated action targets.
+
+00:02:31.676 --> 00:02:35.388
+These paired views connect the policy's
+predicted targets with the motion
+
+00:02:35.388 --> 00:02:38.153
+performed by the physical robot.The same
+trained
+
+00:02:38.153 --> 00:02:40.541
+policy is used across the trials.
+
+00:02:40.541 --> 00:02:44.478
+Both the starting joint configuration and
+the object poses vary,
+
+00:02:44.478 --> 00:02:47.828
+so the policy receives a different
+measured state and generates the next
+
+00:02:47.828 --> 00:02:50.553
+action sequence as the manipulation
+progresses.
+
+00:02:50.683 --> 00:02:55.141
+Together, these demonstrations show that
+PAC-DP policies can transfer to a
+
+00:02:55.141 --> 00:02:58.888
+real robot and execute manipulation tasks
+in closed loop.
