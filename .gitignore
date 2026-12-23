@@ -1,0 +1,21 @@
+# datasets and training outputs (data/outputs)
+/data
+/data_local
+outputs/
+wandb/
+_wandb/
+MUJOCO_LOG.TXT
+*.mp4
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+**/.DS_Store

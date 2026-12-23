@@ -1,0 +1,30 @@
+# @package _global_
+# Bayesian U-Net and PAC-Bayes objective added to the Diffusion Policy config.
+
+policy:
+  model:
+    _target_: PAC_diffusion_policy.model.diffusion.bayes_unet1d.BayesianConditionalUnet1D
+    # Bayesian parts (set film to True in down, mid and up for Full BNN)
+    bayesian:
+      time_encoder: False
+      down: {conv: True, film: False, res: True}
+      mid: {conv: True, film: False, res: True}
+      up: {conv: True, film: False, res: True}
+      samplers: True
+      final_block: True
+      final_conv: True
+    # Training draws one network per batch (paper) or uses Flipout.
+    weight_sampling: batch
+    # std = softplus(rho)
+    rho_post: -4.5
+    rho_prior: -4.5
+    # random prior means; the posterior starts at the prior
+    init_post: 'random'
+    init_prior: 'random'
+
+training:
+  # train with sampled weights
+  stochastic: True
+  # Eq. (9): lambda, 0 gives BDP
+  kl_penalty: 1.0e-5
+  delta: 0.025

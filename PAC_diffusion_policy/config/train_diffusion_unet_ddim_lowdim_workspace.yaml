@@ -1,0 +1,131 @@
+defaults:
+  - _self_
+  - task: pusht_lowdim
+
+name: DP
+_target_: PAC_diffusion_policy.workspace.train_diffusion_unet_lowdim_workspace.TrainDiffusionUnetLowdimWorkspace
+
+exp_name: "default"
+
+horizon: 16
+n_obs_steps: 2
+n_action_steps: 8
+n_latency_steps: 0
+
+policy:
+  _target_: PAC_diffusion_policy.policy.diffusion_unet_lowdim_policy.DiffusionUnetLowdimPolicy
+
+  model:
+    _target_: PAC_diffusion_policy.model.diffusion.conditional_unet1d.ConditionalUnet1D
+    input_dim: ${task.action_dim}
+    global_cond_dim: "${eval: ${task.obs_dim}*${n_obs_steps}}"
+    diffusion_step_embed_dim: 256
+    down_dims: [256, 512, 1024]
+    kernel_size: 5
+    n_groups: 8
+    cond_predict_scale: True
+    # dropout in each residual block (DP-D)
+    dropout: 0.0
+
+  noise_scheduler:
+    _target_: diffusers.schedulers.scheduling_ddim.DDIMScheduler
+    num_train_timesteps: 100
+    beta_schedule: squaredcos_cap_v2
+    clip_sample: True
+    set_alpha_to_one: True
+    steps_offset: 0
+    prediction_type: epsilon
+
+  horizon: ${horizon}
+  obs_dim: ${task.obs_dim}
+  action_dim: ${task.action_dim}
+  n_action_steps: ${eval:'${n_action_steps}+${n_latency_steps}'}
+  n_obs_steps: ${n_obs_steps}
+  num_inference_steps: 10
+  oa_step_convention: True
+
+  # scheduler.step params
+  use_clipped_model_output: True
+  eta: 1.0
+
+ema:
+  _target_: PAC_diffusion_policy.model.diffusion.ema_model.EMAModel
+  update_after_step: 0
+  inv_gamma: 1.0
+  power: 0.75
+  min_value: 0.0
+  max_value: 0.9999
+
+dataloader:
+  batch_size: 256
+  num_workers: 1
+  shuffle: True
+  pin_memory: True
+  persistent_workers: False
+
+val_dataloader:
+  batch_size: 256
+  num_workers: 1
+  shuffle: False
+  pin_memory: True
+  persistent_workers: False
+
+optimizer:
+  _target_: torch.optim.AdamW
+  lr: 1.0e-4
+  betas: [0.95, 0.999]
+  eps: 1.0e-8
+  weight_decay: 1.0e-6
+
+training:
+  device: "cuda:0"
+  seed: 42
+  debug: False
+  resume: False
+  desired_ckpt_path: null
+
+  # optimization
+  lr_scheduler: cosine
+  lr_warmup_steps: 500
+  num_updates: 5e5
+  # stop early, keeping the lr schedule of num_updates (DP-ES)
+  stop_at: null
+  use_ema: True
+  # parameters with weight decay: all, or weights only (DP-WD)
+  weight_decay_on: all
+  # training loop control, in steps (0 disables)
+  rollout_every: 0
+  checkpoint_every: 5e3
+  # held-out noise-prediction error
+  val_every: 5e3
+  # Held-out NLL: bound (paper estimate) or ode (probability-flow ODE)
+  nll_method: bound
+  nll_every: 5e3
+  # batches per epoch and per validation (null: all)
+  max_train_steps: null
+  max_val_steps: null
+  # misc
+  tqdm_interval_sec: 1.0
+
+logging:
+  project: pac_dp
+  resume: True
+  mode: online
+  name: ${now:%Y.%m.%d-%H.%M.%S}_${name}_${task.name}
+  tags: ["${name}", "${task.name}", "${exp_name}"]
+  id: null
+  group: null
+
+checkpoint_last_N:
+  topk:
+    monitor_key: global_step
+    k: 10
+    format_str: 'step={global_step:06d}.ckpt'
+  save_last_ckpt: True
+
+hydra:
+  run:
+    dir: data/outputs/${now:%Y.%m.%d}/${now:%H.%M.%S}_${name}_${task.name}
+  sweep:
+    dir: data/outputs/${now:%Y.%m.%d}/${now:%H.%M.%S}_${name}_${task.name}
+    subdir: ${hydra.job.num}

@@ -1,0 +1,6 @@
+defaults:
+  - _base/robomimic@_here_
+  - _self_
+
+task_name: can
+obs_dim: 23

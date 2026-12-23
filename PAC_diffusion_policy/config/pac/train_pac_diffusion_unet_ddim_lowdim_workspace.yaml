@@ -1,0 +1,11 @@
+# @package _global_
+# PAC-DP: the Diffusion Policy config with pac.yaml added.
+defaults:
+  - /train_diffusion_unet_ddim_lowdim_workspace
+  - pac
+  - _self_
+
+name: ${eval:"'BDP' if ${training.kl_penalty} == 0 else 'PAC-DP'"}
+
+policy:
+  _target_: PAC_diffusion_policy.policy.pac_diffusion_unet_lowdim_policy.PacDiffusionUnetLowdimPolicy

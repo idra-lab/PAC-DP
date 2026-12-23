@@ -1,0 +1,9 @@
+defaults:
+  - _base/robomimic@_here_
+  - _self_
+
+task_name: lift
+obs_dim: 19
+
+env_runner:
+  tqdm_interval_sec: 1.0

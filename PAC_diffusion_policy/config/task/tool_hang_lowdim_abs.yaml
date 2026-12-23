@@ -1,0 +1,10 @@
+defaults:
+  - _base/robomimic@_here_
+  - _self_
+
+task_name: tool_hang
+obs_dim: 53
+
+env_runner:
+  max_steps: 700
+  render_hw: [512, 512]
