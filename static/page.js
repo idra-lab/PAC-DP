@@ -58,6 +58,7 @@ for (const svg of document.querySelectorAll('.density')) {
 const dialog = document.querySelector('dialog');
 const film = document.querySelector('#film');
 const clips = [...document.querySelectorAll('.reel video')];
+const toolHang = document.querySelector('#toolhang-preview');
 const motion = document.querySelector('#motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reduced.matches || Boolean(navigator.connection?.saveData);
@@ -80,6 +81,10 @@ function syncPreviews() {
     }
   }
 }
+toolHang.addEventListener('ended', () => {
+  for (const clip of clips) clip.currentTime = 0;
+  syncPreviews();
+});
 motion.hidden = false;
 motion.onclick = () => { paused = !paused; syncPreviews(); };
 document.addEventListener('visibilitychange', syncPreviews);
