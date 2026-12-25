@@ -57,8 +57,8 @@ for (const svg of document.querySelectorAll('.density')) {
 
 const dialog = document.querySelector('dialog');
 const film = document.querySelector('#film');
-const clips = [...document.querySelectorAll('.reel video')];
-const toolHang = document.querySelector('#toolhang-preview');
+const preview = document.querySelector('.reel video');
+const compact = matchMedia('(max-width: 690px)');
 const motion = document.querySelector('#motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reduced.matches || Boolean(navigator.connection?.saveData);
@@ -67,24 +67,30 @@ let visible = false;
 function syncPreviews() {
   motion.querySelector('span').textContent = paused ? 'Play previews' : 'Pause previews';
   motion.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
-  for (const clip of clips) {
-    if (paused || !visible || document.hidden || dialog.open) {
-      clip.pause();
-    } else {
-      clip.muted = true;
-      clip.play().catch(error => {
-        if (error.name === 'NotAllowedError' && !paused) {
-          paused = true;
-          syncPreviews();
-        }
-      });
-    }
+  if (paused || !visible || document.hidden || dialog.open) {
+    preview.pause();
+    return;
   }
+  preview.muted = true;
+  preview.play().catch(error => {
+    if (error.name === 'NotAllowedError') {
+      paused = true;
+      syncPreviews();
+    }
+  });
 }
-toolHang.addEventListener('ended', () => {
-  for (const clip of clips) clip.currentTime = 0;
+
+function selectPreview() {
+  const time = preview.currentTime;
+  const path = compact.matches ? 'static/video/tasks-mobile' : 'static/video/tasks-wide';
+  preview.poster = path + '.jpg';
+  preview.src = path + '.mp4';
+  if (time) preview.currentTime = time;
   syncPreviews();
-});
+}
+
+selectPreview();
+compact.addEventListener('change', selectPreview);
 motion.hidden = false;
 motion.onclick = () => { paused = !paused; syncPreviews(); };
 document.addEventListener('visibilitychange', syncPreviews);

@@ -50,10 +50,11 @@ sup{font-size:.64em;line-height:0;color:var(--blue);padding:0 2px;font-weight:60
 .primary{color:white;background:var(--blue);border-color:var(--blue)}
 .primary:hover{color:white;background:#123d91}
 .button small{font-size:14px;color:var(--muted);font-weight:450}
-.reel,.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.reel>div{position:relative;border-radius:13px;overflow:hidden;background:#1a2130;isolation:isolate}
-.reel video{aspect-ratio: .81;object-fit:cover;object-position:50% 77%}
-.reel span{position:absolute;inset:auto 0 0;padding:55px 20px 14px;color:white;font-size:21px;font-weight:570;letter-spacing:-.01em;background:linear-gradient(transparent,rgba(0,8,24,.75))}
+.reel{position:relative;overflow:hidden;border-radius:13px}
+.reel video{aspect-ratio:1600/494}
+.reel>div,.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.reel>div{position:absolute;inset:0;pointer-events:none}
+.reel span{display:flex;align-items:flex-end;border-radius:13px;box-shadow:0 0 0 var(--gutter,12px) white;padding:0 20px 14px;color:white;font-size:21px;font-weight:570;background:linear-gradient(to top,rgba(0,8,24,.75),transparent 100px)}
 .caption,figcaption,footer{font-size:16px;line-height:1.48;color:var(--muted)}
 .strip{gap:18px;font-size:15px;margin-top:9px}
 #motion,.textLink{color:var(--blue);gap:7px;min-height:38px;flex-shrink:0;font-weight:590;text-decoration:none}
@@ -114,7 +115,7 @@ form button{padding:4px}
  .density{width:19%}
  .intro{display:block}
  .intro h2{margin-bottom:20px}
- .reel{gap:8px}
+ .reel>div{--gutter:8px;gap:8px}
  .reel span{font-size:18px;padding:30px 12px 9px}
  .section{margin-top:42px;padding-top:42px}
  .measure,.intro p:not(.kicker){font-size:18px}
@@ -135,8 +136,9 @@ form button{padding:4px}
  .actions{gap:8px;margin-top:20px}
  .button{font-size:15px;padding:8px 13px;gap:6px;min-height:42px}
  .actions .arrow,.actions small{display:none}
- .reel,.scores{grid-template-columns:repeat(2,1fr)}
- .reel video{aspect-ratio:.96;object-position:50% 80%}
+ .reel>div,.scores{grid-template-columns:repeat(2,1fr)}
+ .reel video{aspect-ratio:800/832}
+ .reel>div{background:linear-gradient(white,white) center/100% var(--gutter) no-repeat}
  .strip{font-size:14px;gap:12px}
  .strip span:first-child{max-width:230px}
  .kicker{font-size:12px;margin-bottom:12px}
